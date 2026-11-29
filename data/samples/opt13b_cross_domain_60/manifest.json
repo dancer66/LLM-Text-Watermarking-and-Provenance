@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "prompt_file_sha256": "7e936ae90216eadaa503797801566c1820b07a957da29602b19faf0f82837092",
+  "planned_prompts": 60,
+  "model": "facebook/opt-1.3b",
+  "model_revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "checkpoint_sha256": "cf7d5c970d6ddbd3b03009b397c0422e147edd5c8020d47a8d2fac0b11a3b08d",
+  "watermark_algorithm": "MorphMark-exp",
+  "markllm_commit": "0a4fe8c642b31b8a8c4993615b1c70a0c300d918",
+  "watermark_config": {
+    "algorithm_name": "MorphMark",
+    "gamma": 0.5,
+    "type": "exp",
+    "k_linear": 1.55,
+    "k_exp": 1.3,
+    "k_log": 2.15,
+    "p_0": 0.15,
+    "ewd": false,
+    "delta_ewd": 1.25,
+    "hash_key": 15485863,
+    "prefix_length": 1,
+    "z_threshold": 2.0,
+    "f_scheme": "time",
+    "window_scheme": "left"
+  },
+  "generation_config": {
+    "do_sample": true,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_new_tokens": 216,
+    "max_new_tokens": 216,
+    "num_beams": 1,
+    "use_cache": true,
+    "renormalize_logits": true,
+    "dtype": "float16",
+    "batch_size": 1,
+    "attn_implementation": "sdpa",
+    "suppressed_token_ids": [
+      1,
+      2,
+      50265,
+      50266,
+      50267,
+      50268,
+      50269,
+      50270,
+      50271
+    ]
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_memory_bytes": 8585216000,
+    "driver": "621.24",
+    "cuda_runtime": "12.8",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "python": "3.12.10"
+  },
+  "cpu": {
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.6",
+    "tokenizer_sha256": "678607f80d62b10086cc0926ce4e6a6f9ea12ad34f385c81bc71467d5f036001",
+    "z_threshold": 2.0
+  },
+  "tokenizer": {
+    "class": "GPT2TokenizerFast",
+    "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+    "tokenizers_version": "0.22.2",
+    "sha256": "678607f80d62b10086cc0926ce4e6a6f9ea12ad34f385c81bc71467d5f036001",
+    "prompt_add_special_tokens": true,
+    "detector_add_special_tokens": false,
+    "decode_clean_up_tokenization_spaces": false
+  }
+}

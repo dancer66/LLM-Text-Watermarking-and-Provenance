@@ -1,0 +1,9 @@
+# Install the matching CPU build of torch first, as shown in README.md.
+gradio==5.49.1
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+numpy==2.2.6
+nltk==3.9.4
+regex==2026.9.29
+Pillow==11.3.0

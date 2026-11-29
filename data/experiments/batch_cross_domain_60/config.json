@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment_seed": 20261126,
+  "threshold": 2.0,
+  "population": "embedded=true",
+  "minimum_scored_tokens": 50,
+  "exclude_unchanged": true,
+  "sample_sha256": "9efb42cc964a6156a9a026be60e710d403f389e821bbe95ba94831047f4a0b4e",
+  "expected_trials": 1260,
+  "methods": {
+    "同形字符替换": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "相邻字符交换": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "字符删除": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "Word-S": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "Word-D": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "文本截断": [
+      0.7,
+      0.5,
+      0.3
+    ],
+    "文本混合": [
+      0.2,
+      0.3,
+      0.4
+    ]
+  },
+  "truncate_direction": "保留前部",
+  "mix_mode": "拼接",
+  "mix_order": "A → B",
+  "mix_b": "paired embedded=false",
+  "wordnet": "3.0",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "nltk": "3.9.4",
+    "regex": "2026.9.29"
+  },
+  "tokenizer_sha256": "678607f80d62b10086cc0926ce4e6a6f9ea12ad34f385c81bc71467d5f036001",
+  "implementation_sha256": {
+    "core/attacks.py": "f8ae6aca414c2f360fa3d4bf963a878c09b254b1ff95c218d8c1ddb6a613e2c8",
+    "core/word_attacks.py": "276fafa1986d9e387f9a2af4d98be976b3d6719f195c2e8f73c7104741898b1d",
+    "core/text_attacks.py": "40848161e018d3bc0e7e53699ecc346e92f04e37e7a5ffc896a124b6470a7c13",
+    "core/batch_evaluator.py": "2ef8b8b22d450b30d1532487606950328d5ea8d43a348a98f2c9b310de8f7262",
+    "core/detector.py": "acf041fd98fcb4dfa80f0471f6cc22a95dd3a324786f392d638f3cc7113186d1",
+    "third_party/MarkLLM/config/MorphMark.json": "382dce7051e916af3650c12fefd271d2df02215bf8901cba6930d1158a8dfcd7",
+    "third_party/MarkLLM/watermark/morphmark/morphmark.py": "c6a3d87c3917641c98fd2c648a736de101a1eabef1e3ca55ec1ad3fb60cb5eb5"
+  },
+  "run_id": "c57fc8f033299b1c9c25"
+}

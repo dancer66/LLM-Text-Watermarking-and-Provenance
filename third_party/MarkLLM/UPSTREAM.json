@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/THU-BPM/MarkLLM",
+  "commit": "0a4fe8c642b31b8a8c4993615b1c70a0c300d918",
+  "sha256": {
+    "LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "config/MorphMark.json": "382dce7051e916af3650c12fefd271d2df02215bf8901cba6930d1158a8dfcd7",
+    "watermark/base.py": "3d834ca6e06ff1f85aa94bf233d1ebc0c668f114bbbe4155ed03757369e0228f",
+    "watermark/morphmark/__init__.py": "e944b4566e8374f21cd3a4eedbf66475dfb8a6011e2a01671195f479c44ce614",
+    "watermark/morphmark/morphmark.py": "c6a3d87c3917641c98fd2c648a736de101a1eabef1e3ca55ec1ad3fb60cb5eb5",
+    "utils/transformers_config.py": "3f6610d188d6a788180a600f11aa84ecfe95e41584dabbd1da20752af876ec7a",
+    "utils/utils.py": "b892342241839796835f7b70b603778aa05a22dfc6831b8048b3117f622e2fde",
+    "exceptions/exceptions.py": "75a131fa8314c1a4e8e0e3991450ca16d52d388bf2da6cc35fa7b5582ace4b81",
+    "visualize/data_for_visualization.py": "cfc6ffe3bd9a408dbbe1a0b0432b7f2bffb99c3077ef00c7fca82bbcede351d9"
+  }
+}

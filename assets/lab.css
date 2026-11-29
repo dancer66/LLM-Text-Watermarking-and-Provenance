@@ -1,0 +1,167 @@
+:root {
+  color-scheme: light;
+  --lab-paper: #fff;
+  --lab-ink: #202b2a;
+  --lab-muted: #586663;
+  --lab-line: #dce3e1;
+  --lab-subtle: #f5f7f6;
+  --lab-teal: #0f9f8f;
+  --lab-teal-strong: #087568;
+  --lab-teal-tint: #edf7f4;
+}
+html, body { background: var(--lab-paper); }
+gradio-app .gradio-container {
+  --font: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --layout-gap: 8px;
+  --block-padding: 5px 8px;
+  --body-background-fill: var(--lab-paper);
+  --body-text-color: var(--lab-ink);
+  --block-background-fill: var(--lab-paper);
+  --background-fill-secondary: var(--lab-subtle);
+  --block-border-color: var(--lab-line);
+  --input-background-fill: var(--lab-paper);
+  --input-border-color: var(--lab-line);
+  --button-primary-background-fill: var(--lab-teal-strong);
+  --button-primary-background-fill-hover: #065e54;
+  --button-primary-border-color: var(--lab-teal-strong);
+  --button-primary-text-color: #fff;
+  --button-secondary-background-fill: var(--lab-subtle);
+  --button-secondary-border-color: var(--lab-line);
+  --button-secondary-text-color: var(--lab-ink);
+  padding: 12px clamp(14px, 1.35vw, 28px) 24px;
+}
+gradio-app .gradio-container > main:has(#lab-tabs) { padding: 0; }
+#lab-title h1 {
+  color: var(--lab-ink);
+  font-size: clamp(28px, 2.64vw, 40px);
+  text-align: center;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 720;
+}
+#lab-tabs { min-width: 0; }
+#lab-tabs [role=tablist] { border-color: var(--lab-line); gap: 4px; }
+#lab-tabs button[role=tab] {
+  padding: 8px 13px;
+  color: var(--lab-muted);
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+#lab-tabs button[role=tab][aria-selected=true] {
+  color: var(--lab-teal-strong);
+  font-weight: 700;
+  border-bottom-color: var(--lab-teal);
+  background: var(--lab-paper);
+}
+#lab-tabs [role=tabpanel] { padding-inline: 0; border: 0; min-width: 0; }
+#lab-tabs .lab-card { min-width: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--lab-paper); }
+#lab-tabs h3 { color: var(--lab-ink); margin: 0; font-size: 16px; }
+#lab-tabs .lab-sample, #lab-tabs .lab-controls {
+  padding: 0 0 8px;
+  border-width: 0 0 1px;
+  border-color: var(--lab-line);
+}
+#lab-tabs .lab-fold { border: 1px solid var(--lab-line); border-radius: 5px; }
+#lab-tabs .lab-sample > button, #lab-tabs .lab-fold > button { color: var(--lab-ink); font-weight: 650; }
+#lab-tabs .lab-sample-bar, #lab-tabs .lab-toolbar, #lab-tabs .lab-actions, #lab-tabs .lab-parameters { gap: 7px; }
+#lab-tabs .lab-sample-bar, #lab-tabs .lab-toolbar { align-items: end; }
+#lab-tabs .lab-actions button { min-height: 36px; border-radius: 5px; font-weight: 650; }
+#lab-tabs .lab-sample p { margin-block: 2px; }
+#lab-tabs .lab-state textarea {
+  min-height: 25px;
+  color: var(--lab-muted);
+  background: var(--lab-subtle);
+}
+#lab-tabs .lab-text-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#lab-tabs .lab-editor { width: 100%; padding: 0; }
+#lab-tabs .lab-text-input textarea {
+  color: var(--lab-ink);
+  background: var(--lab-subtle);
+  border: 1px solid var(--lab-line);
+  border-radius: 5px;
+  height: clamp(245px, 38vh, 440px);
+  min-height: clamp(245px, 38vh, 440px);
+  max-height: clamp(245px, 38vh, 440px);
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+}
+/* Gradio can set inline overflow:hidden when only the last line overflows. */
+#lab-tabs :is(.lab-text-input, .lab-grow-text, .lab-state) textarea {
+  overflow-y: auto !important;
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: contain;
+}
+#lab-tabs .lab-grow-text textarea { max-height: min(36vh, 19rem); }
+@supports (field-sizing: content) {
+  #lab-tabs .lab-grow-text textarea {
+    field-sizing: content;
+    height: auto !important; /* Replace Gradio's inline height in supporting browsers. */
+  }
+}
+#lab-tabs .lab-token-column { min-width: 0; }
+#lab-tabs :is(.lab-token-column > .lab-token-pane, .lab-detail-scroll[id], .lab-readonly-text) {
+  min-width: 0;
+  max-height: min(36vh, 21rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-wrap: anywhere;
+}
+#lab-tabs .lab-token-column > .lab-token-pane { flex: 1 1 auto; }
+#lab-tabs .lab-readonly-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 7px 10px;
+  white-space: pre-wrap;
+  color: var(--lab-ink);
+  background: var(--lab-subtle);
+  border: 1px solid var(--lab-line);
+  border-radius: 5px;
+  font: 14px / 1.55 Consolas, "Microsoft YaHei", monospace;
+}
+#lab-tabs .lab-readonly-text:focus-visible { outline: 2px solid var(--lab-teal); outline-offset: -2px; }
+#lab-tabs .lab-text-input textarea:focus { outline: 1px solid var(--lab-teal); }
+.lab-score-slot { overflow-wrap: anywhere; }
+.lab-result { border-top: 1px solid var(--lab-line); padding: 8px 0 3px; }
+.lab-result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 14px; }
+.lab-result-head div { display: flex; align-items: baseline; gap: 8px; }
+.lab-result-head strong, .lab-compare-metric strong { color: var(--lab-ink); font-size: clamp(23px, 1.75vw, 34px); font-variant-numeric: tabular-nums; line-height: 1.12; }
+.lab-result-head div span, .lab-result small { color: var(--lab-muted); }
+.lab-status { font-size: 14px; font-weight: 700; }
+.lab-status-detected { color: #116749; }
+.lab-status-not-detected { color: #4d5c59; }
+.lab-result-metrics { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 5px 0 3px; }
+.lab-result-metrics div { display: flex; gap: 5px; align-items: baseline; }
+.lab-result-metrics dt { color: var(--lab-muted); font-size: 13px; }
+.lab-result-metrics dd { margin: 0; font-weight: 650; }
+.lab-result-metrics div:nth-child(3) dd { color: #116749; }
+.lab-result-metrics div:nth-child(4) dd { color: #ab3737; }
+#lab-tabs .lab-compare, #lab-tabs .lab-stat-overview { border-top: 1px solid var(--lab-line); padding-block: 7px; }
+.lab-score-compare { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lab-compare-metric { padding: 3px 10px; border-inline-start: 1px solid var(--lab-line); }
+.lab-compare-metric.is-delta { border-inline-start: 2px solid var(--lab-teal); }
+.lab-compare-metric.is-delta strong { color: var(--lab-teal-strong); }
+.lab-compare-metric span, .lab-compare-metric strong { display: block; }
+.lab-compare-metric span { color: var(--lab-muted); }
+.lab-compare-note { margin-top: 7px; }
+#lab-tabs .lab-principle { padding: 0; }
+.lab-principle-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+#lab-tabs .lab-step { border-radius: 5px !important; text-align: center; font-size: 14px !important; }
+.lab-step[aria-current=step] { outline: 1px solid var(--lab-teal); outline-offset: -1px; }
+.lab-principle-prompt, .lab-probabilities { border-color: var(--lab-line); }
+#lab-tabs .lab-chart { margin: 6px auto 8px; width: 100%; max-width: 1300px; border: 0; box-shadow: none; }
+.lab-chart img { object-fit: contain; max-height: 62vh; }
+@media (max-width: 800px) {
+  .lab-score-compare, .lab-principle-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #lab-tabs button[role=tab] { padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  #lab-tabs .lab-text-pair { grid-template-columns: minmax(0, 1fr); }
+}
+#lab-tabs .lab-sample-detail { align-items: center; gap: 8px; }
+#lab-tabs .lab-sample-detail .lab-fold { flex: 1 1 240px; }
+#lab-tabs .lab-sample-note { flex: 3 1 440px; min-width: 0; }
